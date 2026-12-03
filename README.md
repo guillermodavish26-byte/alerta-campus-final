@@ -1,71 +1,43 @@
 # Alerta Campus — proyecto final
 
-Prototipo académico de orientación preventiva para comunidad universitaria. Incluye Streamlit, API Flask, agente híbrido, clasificador NLP TF-IDF + Naive Bayes, y un componente ResNet50 opcional.
+Prototipo académico de orientación preventiva para la comunidad universitaria.
 
-## Estado verificado y límites
+**Repositorio público:** https://github.com/guillermodavish26-byte/alerta-campus-final
 
-- NLP: evaluación holdout guardada en `metricas_texto.json` (162 ejemplos; 41 en prueba); accuracy 0.707, precision macro 0.757, recall macro 0.722, F1 macro 0.706. Corpus curado pequeño; no es una estimación de uso real.
-- ResNet50: código y flujo de entrenamiento en `modelo_visual.py`; no se entregó BDD100K ni pesos ni evaluación ejecutada. La API debe informar “no disponible” y no inventar predicciones hasta que se instale un modelo y se evalúe.
-- Pruebas locales reproducibles: `python -m unittest discover -s tests -v`.
-- No se almacenan intencionalmente textos ni imágenes. Métricas agregadas en memoria; subidas temporales se borran. Evitar datos personales.
-- Ante peligro inmediato: llama al 911. La app no despacha ayuda, no conoce ubicación y no determina seguridad de rutas o personas.
+Incluye interfaz Streamlit, API Flask, agente híbrido, clasificador NLP TF-IDF + Naive Bayes y clasificador visual ResNet50 opcional.
+
+## Estado y resultados
+
+- **NLP:** 162 frases curadas (121 entrenamiento, 41 prueba); accuracy 0.707, precision macro 0.757, recall macro 0.722 y F1 macro 0.706. No estima desempeño en situaciones reales.
+- **Visión:** código de entrenamiento disponible en modelo_visual.py. No se incluyó BDD100K ni se entrenó/evaluó el modelo; la API informa que visión no está disponible y no produce predicciones inventadas.
+- **Pruebas locales:** 12/12 pruebas funcionales pasaron. Diez frases de conversación se ejecutaron contra la API con el modelo textual cargado; detalles en evidencias/pruebas_integradas.txt.
+- No se guardan intencionalmente textos ni imágenes; la carga de imágenes se elimina al terminar. Evita compartir datos personales.
+- Ante peligro inmediato llama al **911**. La app no despacha ayuda, no conoce tu ubicación ni evalúa seguridad de rutas o personas.
 
 ## Ejecución local
 
-Python 3.10 o superior recomendado. Desde este directorio:
+Requiere Python 3.10 o superior. Desde esta carpeta, crea un entorno virtual, instala requirements.txt, copia secrets.toml.example como .streamlit/secrets.toml y ejecuta python api.py. En otra terminal ejecuta streamlit run app.py y abre http://localhost:8501. La API carga el modelo textual si está disponible. No subas .streamlit/secrets.toml.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate       # Windows: .venv\\Scripts\\activate
-pip install -r requirements.txt
-cp secrets.toml.example .streamlit/secrets.toml
-python api.py
-```
+## API REST
 
-En otra terminal:
+- GET /health: salud y estado de modelos.
+- POST /api/v1/chat: JSON con el campo message.
+- POST /api/v1/image: multipart image, JPG/PNG/WEBP hasta 8 MB; devuelve 503 mientras no exista modelo visual.
+- GET /metrics: contadores y latencia agregados en memoria, sin texto de usuario.
 
-```bash
-streamlit run app.py
-```
+Para exponer la API, configura API_TOKEN en Flask y el mismo valor en Streamlit Secrets. Usa HTTPS y conserva los secretos fuera del repositorio.
 
-Abrir `http://localhost:8501`. La API inicia con reglas si el paquete `modelo_intenciones.joblib` no puede cargarse. No subas `.streamlit/secrets.toml`.
+## Despliegue
 
-## Endpoints
+El código ya está en el repositorio público. Streamlit Community Cloud alojará la interfaz; Flask requiere un host separado y Cloudflare Tunnel puede exponerlo. Los Quick Tunnels son temporales y dejan de funcionar cuando el proceso local se detiene.
 
-- `GET /health`: disponibilidad de servicios.
-- `POST /api/v1/chat`: JSON `{"message":"..."}`; devuelve intención, respuesta, ruta y confianza orientativa.
-- `POST /api/v1/image`: multipart `image`, JPG/PNG/WEBP, límite 8 MB. Responde 503 cuando el clasificador visual no está instalado.
-- `GET /metrics`: contadores y latencia agregados en memoria, sin contenido de usuario.
+**Estado actual:** no existe una URL pública de la aplicación. Streamlit Community Cloud requiere iniciar sesión y aceptar sus condiciones; Flask y Cloudflare Tunnel todavía no están activos. La prueba local sí se realizó. Sigue estos pasos después de completar el acceso a Streamlit:
 
-Configura `API_TOKEN` en el proceso Flask y el mismo valor en Secrets de Streamlit cuando expongas la API. El token se envía en `X-API-Token`. Usa HTTPS y rota secretos.
-
-## Despliegue con recursos del proyecto
-
-Streamlit Community Cloud despliega la interfaz desde un repositorio GitHub y no hospeda automáticamente el proceso Flask de este ejemplo. La API debe ejecutarse separadamente, por ejemplo en un equipo administrado, y exponerse mediante Cloudflare Tunnel. Los Quick Tunnels son temporales: al reiniciar la sesión cambia la URL y la app deja de responder. Configura Streamlit Secrets con `API_BASE_URL` y `API_TOKEN`; no guardes secretos en el repositorio. Publica solo después de revisar acceso, límites, avisos y consentimiento.
-
-1. Crea un repositorio público con estos archivos y sube el código.
-2. En `share.streamlit.io`, conecta GitHub, elige `app.py` y despliega.
-3. Ejecuta la API en el host protegido con `API_TOKEN`.
-4. Crea un túnel Cloudflare a `http://localhost:5000`; copia su URL HTTPS a Secrets.
-5. Comprueba `/health`, una consulta de emergencia (debe responder 911), una consulta normal, errores 400/415/503, y revisa la página desde una ventana privada.
-
-No hay URL pública publicada en esta entrega: no existe en este entorno sesión autenticada para GitHub, Streamlit Cloud o Cloudflare, ni un servidor persistente autorizado para mantener el túnel. No se debe presentar una URL inventada como despliegue funcional.
+1. Despliega app.py desde este repositorio en Community Cloud.
+2. Ejecuta Flask en un equipo disponible con API_TOKEN configurado.
+3. Crea un túnel Cloudflare a http://localhost:5000 y configura API_BASE_URL y API_TOKEN en Streamlit Secrets.
+4. Verifica /health, chat, emergencia, validación de imágenes y errores desde el sitio público.
 
 ## Arquitectura
 
-```mermaid
-flowchart LR
- U[Usuario] --> W[Interfaz Streamlit]
- W -->|HTTPS + token| API[API Flask]
- API --> A[Agente híbrido]
- A --> R[Regla de emergencia 911]
- A --> N[NLP TF-IDF + Naive Bayes]
- A --> V[ResNet50 opcional: iluminación]
- N --> K[Respuestas seguras / conocimiento]
- V --> K
- K --> API --> W --> U
-```
-
-## Evidencia de verificación
-
-El 3 de diciembre de 2026 se ejecutó localmente la suite: 12/12 pruebas pasaron. Se probaron diez frases contra el modelo textual cargado en la API: las nueve intenciones previstas fueron clasificadas y una consulta ambigua activó la abstención. El detalle y las métricas están en `evidencias/pruebas_integradas.txt`. La interfaz local también se revisó en navegador. No hubo prueba en nube y el clasificador visual sigue deshabilitado.
+Usuario → Streamlit → API Flask → agente híbrido → regla 911, NLP y ResNet50 opcional → respuestas → interfaz.
