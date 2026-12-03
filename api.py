@@ -141,4 +141,5 @@ def too_large(_error):
 
 if __name__ == "__main__":
     load_models()
-    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "5000")), debug=False)
+    app.run(host=os.getenv("HOST", "127.0.0.1"),
+            port=int(os.getenv("PORT", "5000")), debug=False)
