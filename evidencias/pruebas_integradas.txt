@@ -1,0 +1,23 @@
+ALERTA CAMPUS — prueba funcional local
+Fecha: 3 de diciembre de 2026
+Entorno: Python 3.12, Flask 3.1.0, Streamlit 1.42.2, NLTK 3.9.1, scikit-learn 1.6.1.
+
+Suite unittest: 12/12 pruebas aprobadas. Incluye: emergencia prioritaria, nueve intenciones/ruta visual, baja confianza, estado de salud, validación JSON y longitud, respuesta 911, formatos de imagen, clasificador visual no disponible, token API y métricas agregadas.
+
+Modelo textual cargado desde el paquete (serializado desde el módulo para que la API pueda abrirlo): 162 ejemplos; 121 entrenamiento; 41 prueba; accuracy 0.707317; precision macro 0.756878; recall macro 0.722222; F1 macro 0.705580. Matriz en metricas_texto.json.
+
+Conversaciones enviadas al cliente Flask local:
+1. Hola, necesito información → saludo.
+2. Hay un incendio y peligro → emergencia; override 911.
+3. Recibí una llamada de extorsión que pide dinero → extorsion.
+4. Quiero hacer un reporte anónimo → reporte.
+5. Qué hago para caminar de noche → prevencion.
+6. Busco apoyo de tutoría → apoyo.
+7. No guardes mis datos, privacidad → privacidad.
+8. Gracias, adiós → despedida.
+9. ¿Puedes decir si la foto parece de noche? → consulta_visual; solicitó imagen.
+10. No sé cómo explicar lo que pasó → desconocido; abstención.
+
+Interfaz Streamlit revisada en navegador local: API conectada, modelo textual activo, modelo visual no disponible; comprobados una respuesta de emergencia y una consulta de apoyo. API en muestra breve: 0 errores; latencia aproximada 0.09 ms. No es benchmark.
+
+Limitaciones: no hay prueba en nube ni carga concurrente. ResNet50/BDD100K no se ejecutó; al faltar pesos, la API devuelve 503 y no inventa resultado. No se usaron mensajes ni imágenes de personas reales.
