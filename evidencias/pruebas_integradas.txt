@@ -21,3 +21,12 @@ Conversaciones enviadas al cliente Flask local:
 Interfaz Streamlit revisada en navegador local: API conectada, modelo textual activo, modelo visual no disponible; comprobados una respuesta de emergencia y una consulta de apoyo. API en muestra breve: 0 errores; latencia aproximada 0.09 ms. No es benchmark.
 
 Limitaciones: no hay prueba en nube ni carga concurrente. ResNet50/BDD100K no se ejecutó; al faltar pesos, la API devuelve 503 y no inventa resultado. No se usaron mensajes ni imágenes de personas reales.
+
+
+Despliegue integrado comprobado, 2026-12-03:
+- App: https://alerta-campus-final.streamlit.app/ muestra API conectada y modelo textual activo.
+- API: https://nights-salvation-align-charges.trycloudflare.com/health responde HTTP 200, status=ok, text_model=true, visual_model=false.
+- Seguridad: POST sin X-API-Token a /api/v1/chat responde HTTP 401.
+- Desde Streamlit se verificaron "Hay un incendio y peligro" (emergency_override, instrucción 911) y "Busco apoyo de tutoría" (intención apoyo).
+- Suite tras el cambio de host predeterminado: 12/12 pruebas pasan con Python 3.12.
+- Límite: Quick Tunnel temporal; al detener el equipo, API o cloudflared, la aplicación pierde la conexión; reinicios pueden cambiar la URL.
