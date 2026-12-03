@@ -1,0 +1,163 @@
+texto,intencion
+Hola,saludo
+"Hola, necesito orientación",saludo
+Buenas tardes,saludo
+"Buenos días, ¿estás disponible?",saludo
+"Qué tal, asistente",saludo
+"Hola, ¿me puedes ayudar?",saludo
+Buenas noches,saludo
+"Hey, tengo una duda",saludo
+"Hola, quiero hacer una consulta",saludo
+"Saludos, ¿qué puedes hacer?",saludo
+Hola bot,saludo
+"Buenas, quisiera información",saludo
+"Hola, estoy en el campus",saludo
+"Qué onda, necesito apoyo",saludo
+"Hola, quiero empezar",saludo
+"Buen día, asistente",saludo
+"Hola, tengo una pregunta para ti",saludo
+"Saludos, quiero orientación preventiva",saludo
+Hay una persona herida y requiere ayuda ahora,emergencia
+Escucho disparos cerca de mí,emergencia
+Veo un incendio en el edificio,emergencia
+Estoy en peligro inmediato,emergencia
+Necesito auxilio urgente,emergencia
+Una persona está inconsciente,emergencia
+Hay una agresión ocurriendo ahora,emergencia
+Alguien intenta entrar por la fuerza,emergencia
+Ocurrió un choque con personas lesionadas,emergencia
+Me están siguiendo y temo por mi vida,emergencia
+Hay humo y fuego en el pasillo,emergencia
+Una persona amenaza con un arma,emergencia
+Se escuchan gritos de auxilio en este momento,emergencia
+Hay violencia en curso en mi casa,emergencia
+Necesito atención médica urgente,emergencia
+Una persona cayó y no responde,emergencia
+Me siento en riesgo ahora mismo,emergencia
+Hay una amenaza inmediata en el campus,emergencia
+Me llaman para exigir un depósito,extorsion
+Recibí una llamada de extorsión,extorsion
+Me piden dinero para liberar a un familiar,extorsion
+Un desconocido exige que transfiera dinero,extorsion
+Me amenazaron por teléfono para que pague,extorsion
+Me llegó un mensaje pidiendo un rescate,extorsion
+Me presionan para comprar tarjetas de regalo,extorsion
+Me piden códigos bancarios por teléfono,extorsion
+Dicen que tienen secuestrado a alguien y exigen dinero,extorsion
+Una llamada afirma que debo pagar una cuota,extorsion
+Quieren que deposite para evitar un supuesto problema,extorsion
+Me llegó un mensaje extorsivo por WhatsApp,extorsion
+Me exigen una transferencia inmediata,extorsion
+Un número desconocido me solicita datos y dinero,extorsion
+Quieren que pague para no publicar información,extorsion
+Me llaman haciéndose pasar por un familiar para pedir efectivo,extorsion
+Recibí una amenaza de cobro ilegal,extorsion
+Me dicen que pague con criptomonedas,extorsion
+Quiero denunciar de forma anónima,reporte
+¿Dónde reporto venta de drogas?,reporte
+Necesito informar sobre un delito que ya ocurrió,reporte
+Quiero presentar una denuncia sin dar mi nombre,reporte
+¿Cómo reporto un robo no urgente?,reporte
+Vi actividad sospechosa y quiero reportarla,reporte
+Quiero avisar sobre daños a propiedad,reporte
+¿A qué número doy información anónima?,reporte
+Necesito reportar un incidente pasado,reporte
+Quiero notificar un posible delito,reporte
+¿Cómo puedo denunciar una situación sin emergencia?,reporte
+Quiero reportar vandalismo en el campus,reporte
+Necesito comunicar un hecho sospechoso,reporte
+¿Puedo hacer una denuncia anónima?,reporte
+Quiero reportar un robo de ayer,reporte
+Vi una situación irregular y quiero avisar,reporte
+Necesito saber dónde reportar un delito,reporte
+¿Cómo aviso a las autoridades de algo que observé?,reporte
+¿Qué precauciones tomo al caminar de noche?,prevencion
+¿Cómo puedo planear un trayecto más prudente?,prevencion
+Dame consejos para esperar el autobús,prevencion
+¿Qué debo considerar al usar un cajero?,prevencion
+Quiero recomendaciones para regresar a casa tarde,prevencion
+¿Cómo puedo reducir riesgos en el transporte público?,prevencion
+¿Conviene compartir mi hora de llegada con alguien?,prevencion
+¿Qué medidas generales sirven al caminar por la calle?,prevencion
+Necesito consejos para trasladarme de noche,prevencion
+¿Cómo me preparo antes de salir del campus?,prevencion
+¿Qué hago para cuidar mis pertenencias en el autobús?,prevencion
+Recomiéndame hábitos preventivos al viajar,prevencion
+¿Cómo puedo avisar a alguien de mi recorrido?,prevencion
+Consejos para moverme por zonas concurridas,prevencion
+¿Qué precauciones generales sugieres al salir?,prevencion
+Quiero planear mi regreso después de clases,prevencion
+¿Cómo usar el cajero con más cuidado?,prevencion
+Dame recomendaciones de prevención cotidiana,prevencion
+Necesito contactar bienestar estudiantil,apoyo
+¿Dónde pido apoyo psicológico en mi campus?,apoyo
+Quiero hablar con una persona tutora,apoyo
+Necesito acompañamiento de la universidad,apoyo
+¿Cómo contacto a seguridad del campus?,apoyo
+Quiero pedir apoyo a servicios estudiantiles,apoyo
+¿A quién consulto sobre bienestar?,apoyo
+Necesito orientación de mi tutor,apoyo
+¿Hay un área de apoyo para estudiantes?,apoyo
+Quiero comunicarme con el personal universitario,apoyo
+Necesito ayuda del equipo de bienestar,apoyo
+¿Dónde encuentro orientación en la universidad?,apoyo
+Quisiera solicitar acompañamiento institucional,apoyo
+¿Cómo me acerco a tutoría?,apoyo
+Necesito apoyo dentro del campus,apoyo
+Busco los servicios de acompañamiento universitario,apoyo
+¿Con quién puedo hablar en bienestar?,apoyo
+Quiero pedir una cita con el área de apoyo,apoyo
+¿Guardas mis datos personales?,privacidad
+¿Se almacena esta conversación?,privacidad
+No quiero compartir mi ubicación,privacidad
+¿Qué información conserva el chatbot?,privacidad
+¿Puedo usarlo sin dar mi nombre?,privacidad
+¿Se envían mis mensajes a otra persona?,privacidad
+¿Dónde se guarda mi ubicación?,privacidad
+Quiero saber cómo protegen mis datos,privacidad
+¿El sistema registra mi teléfono?,privacidad
+¿Puedo borrar lo que escribí?,privacidad
+¿Se conserva mi historial de chat?,privacidad
+No deseo proporcionar información personal,privacidad
+¿Piden datos sensibles?,privacidad
+¿El bot almacena mi nombre?,privacidad
+¿Quién puede ver lo que escribo?,privacidad
+Quiero saber si mi consulta queda guardada,privacidad
+¿La aplicación comparte mis datos?,privacidad
+¿Puedo hacer una consulta anónima aquí?,privacidad
+"Gracias, hasta luego",despedida
+Adiós,despedida
+"Eso es todo, gracias",despedida
+Me despido,despedida
+Hasta pronto,despedida
+Muchas gracias por la orientación,despedida
+"Listo, voy a salir",despedida
+Terminar conversación,despedida
+Nos vemos,despedida
+"Gracias por la ayuda, bye",despedida
+Ya no necesito más información,despedida
+Cerrar chat,despedida
+"Hasta luego, asistente",despedida
+"Gracias, eso era todo",despedida
+Voy a terminar ahora,despedida
+Chao,despedida
+Finalizar conversación por favor,despedida
+"Gracias, me retiro",despedida
+¿Puedes decir si esta imagen parece de día o de noche?,consulta_visual
+Quiero consultar la iluminación de una foto,consulta_visual
+¿La escena de esta foto se ve oscura?,consulta_visual
+Voy a subir una imagen para clasificar su hora del día,consulta_visual
+¿La foto muestra una escena diurna?,consulta_visual
+¿Puedes analizar la luz de esta imagen?,consulta_visual
+Clasifica esta fotografía como día o noche,consulta_visual
+¿Esta imagen parece tomada con poca luz?,consulta_visual
+Voy a adjuntar una foto del camino,consulta_visual
+¿Puedes describir si la foto es nocturna?,consulta_visual
+Quiero saber si la escena está iluminada,consulta_visual
+¿La imagen parece tomada durante el día?,consulta_visual
+Revisa el nivel de luz visible en esta fotografía,consulta_visual
+¿Puedes interpretar la iluminación de esta escena?,consulta_visual
+Adjunto una imagen para clasificar día y noche,consulta_visual
+¿Se ve una escena nocturna en la foto?,consulta_visual
+Necesito clasificar la iluminación de esta imagen,consulta_visual
+Analiza visualmente esta fotografía de día o noche,consulta_visual

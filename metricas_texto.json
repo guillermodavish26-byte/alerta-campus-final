@@ -1,0 +1,193 @@
+{
+  "n_total": 162,
+  "n_train": 121,
+  "n_test": 41,
+  "random_state": 42,
+  "test_size": 0.25,
+  "labels": [
+    "saludo",
+    "emergencia",
+    "extorsion",
+    "reporte",
+    "prevencion",
+    "apoyo",
+    "privacidad",
+    "despedida",
+    "consulta_visual"
+  ],
+  "accuracy": 0.7073170731707317,
+  "precision_macro": 0.7568783068783069,
+  "recall_macro": 0.7222222222222222,
+  "f1_macro": 0.7055796055796055,
+  "confusion_matrix": [
+    [
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4
+    ]
+  ],
+  "classification_report": {
+    "saludo": {
+      "precision": 0.8,
+      "recall": 0.8,
+      "f1-score": 0.8,
+      "support": 5.0
+    },
+    "emergencia": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1-score": 0.75,
+      "support": 5.0
+    },
+    "extorsion": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1-score": 0.8888888888888888,
+      "support": 5.0
+    },
+    "reporte": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1-score": 0.8,
+      "support": 4.0
+    },
+    "prevencion": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 4.0
+    },
+    "apoyo": {
+      "precision": 0.42857142857142855,
+      "recall": 0.75,
+      "f1-score": 0.5454545454545454,
+      "support": 4.0
+    },
+    "privacidad": {
+      "precision": 0.5,
+      "recall": 0.4,
+      "f1-score": 0.4444444444444444,
+      "support": 5.0
+    },
+    "despedida": {
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1-score": 0.5714285714285714,
+      "support": 5.0
+    },
+    "consulta_visual": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1-score": 0.8,
+      "support": 4.0
+    },
+    "accuracy": 0.7073170731707317,
+    "macro avg": {
+      "precision": 0.7568783068783069,
+      "recall": 0.7222222222222222,
+      "f1-score": 0.7055796055796055,
+      "support": 41.0
+    },
+    "weighted avg": {
+      "precision": 0.7694541231126597,
+      "recall": 0.7073170731707317,
+      "f1-score": 0.7037957976982367,
+      "support": 41.0
+    }
+  },
+  "note": "Métricas de un holdout estratificado de frases curadas; no estiman desempeño en producción."
+}

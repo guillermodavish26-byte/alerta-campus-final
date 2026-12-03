@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.env
+.streamlit/secrets.toml
+salidas_visual/
+*.log
+.DS_Store
+Informe*.pdf
+generar_informe_final.py

@@ -1,0 +1,11 @@
+streamlit==1.42.2
+Flask==3.1.0
+requests==2.32.3
+nltk==3.9.1
+scikit-learn==1.6.1
+numpy==2.2.3
+pandas==2.2.3
+joblib==1.4.2
+Pillow==11.1.0
+# TensorFlow se instala solo para habilitar inferencia visual y debe ser compatible
+# con el runtime/plataforma; el prototipo funciona sin el modelo visual.
